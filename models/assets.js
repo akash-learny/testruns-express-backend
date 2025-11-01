@@ -3,26 +3,50 @@ import mongoose from "mongoose";
 const assetSchema = new mongoose.Schema(
   {
     name: {
-        type: String, 
-        required: true 
+      type: String,
     },
-    purchaseOn: { 
-        type: Date, 
-        required: true 
+    assetNumber: {
+      type: String,
     },
-    expiryDate: { 
-        type: Date, 
-        required: true 
+    departmentId: {
+      type: [mongoose.Schema.Types.ObjectId],
+      ref: "department",
     },
-    status: { 
-        type: String, 
-        enum: ["Active", "Inactive"], 
-        required: true 
+    laboratoryId: {
+      type: [mongoose.Schema.Types.ObjectId],
+      ref: "laboratory",
+    },
+    instituteId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Institute",
+    },
+    organisationId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "organisation",
+      required: true,
+    },
+    purchasedDate: {
+      type: String,
+    },
+    lastUsedDate: {
+      type: String,
+    },
+    status: {
+      type: String,
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
     },
     availability: {
       type: String,
-      enum: ["available", "in-use", "not-available"],
-      required: true,
+    },
+    expiryDate: {
+      type: String,
+    },
+    isDeleted: {
+      type: Boolean,
+      default: false,
     },
   },
   { timestamps: true }

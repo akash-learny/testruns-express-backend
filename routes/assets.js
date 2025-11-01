@@ -3,7 +3,7 @@ import Asset from "../models/assets.js";
 
 const router = express.Router();
 
-// GET all assets
+// GET
 router.get("/", async (req, res) => {
   try {
     const assets = await Asset.find();
@@ -13,28 +13,37 @@ router.get("/", async (req, res) => {
   }
 });
 
-// POST create new asset
+// POST
 router.post("/", async (req, res) => {
   try {
-    const { name, purchaseOn, expiryDate, status, availability } = req.body;
+    const {
+      name,
+      assetNumber,
+      departmentId, 
+      laboratoryId, 
+      instituteId,
+      organisationId, 
+      purchasedDate,
+      lastUsedDate,
+      status,
+    } = req.body;
 
-    if (!name || !purchaseOn || !expiryDate || !status || !availability) {
+    if (!name || !organisationId) {
       return res.status(400).json({
-        error:
-          "All fields are required: name, purchaseOn, expiryDate, status, availability",
+        error: "name and organisationId are required.",
       });
-    }
-
-    if (purchaseOn >= expiryDate) {
-      return res.status(400).json({ error: "ExpiredDate must be future date compare to present date" });
     }
 
     const newAsset = new Asset({
       name,
-      purchaseOn: new Date(purchaseOn),
-      expiryDate: new Date(expiryDate),
+      assetNumber,
+      departmentId,
+      laboratoryId,
+      instituteId,
+      organisationId,
+      purchasedDate,
+      lastUsedDate,
       status,
-      availability,
     });
 
     await newAsset.save();
@@ -75,7 +84,7 @@ router.delete("/:id", async (req, res) => {
 router.put("/:id", async (req, res) => {
     try {
         const updates = req.body;
-        const asset = await Asset.findByIdAndUpdate(req .params.id, updates, { new: true });
+      const asset = await Asset.findByIdAndUpdate(req.params.id, updates, { new: true });
         if (!asset) {
             return res.status(404).json({ error: 'Asset not found' });
         }       

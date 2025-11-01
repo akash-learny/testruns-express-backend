@@ -10,23 +10,23 @@ const procedureSchema = new mongoose.Schema(
         type: Date, 
         default: Date.now 
     },
-    institute: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Institute",
+    department: {
+      type:[mongoose.Schema.Types.ObjectId],
+      ref: "department",
       required: true,
     },
-
-    organisationName: { 
-        type: String, 
-        required: true 
+    lab: {
+      type:[mongoose.Schema.Types.ObjectId],
+      ref: "laboratory",
+      required: true,
     },
-    department: { 
-        type: String, 
-        required: true 
+    organisation: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "organisation", 
     },
-    lab: { 
-        type: String, 
-        required: true 
+    institute: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Institute", 
     },
   },
   { timestamps: true }

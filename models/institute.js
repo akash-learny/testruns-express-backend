@@ -1,28 +1,23 @@
 import mongoose from "mongoose";
 
-const instutionSchema = new mongoose.Schema(
+const instituteSchema = new mongoose.Schema(
   {
-    institutename: {
-        type: String, 
-        required: true 
+    name: {
+      type: String,
+      required: true,
     },
-    organisationName: { 
-        type: String, 
-        required: true      
+    isActive: {
+        type: Boolean,
+        default: true
     },
-    department: { 
-        type: String, 
-        required: true  
+    isDeleted: {
+        type: Boolean,
+        default: false
     },
-    laboratory: { 
-        type: String, 
-        required: true      
-    },
-
   },
   { timestamps: true }
 );
 
-const Institute = mongoose.model("Institute", instutionSchema);
+const Institute = mongoose.model("Institute", instituteSchema);
 
 export default Institute;

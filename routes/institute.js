@@ -12,25 +12,24 @@ router.get("/",async (req, res) => {
     }
 });
 
-router.post("/", async(req, res) => {
-    try {
-        const { institutename, organisationName, department, laboratory } = req.body;
-        if (!institutename || !organisationName || !department || !laboratory) {
-            return res.status(400).json({
-                error: "All fields are required: name, organisationName, department, laboratory"
-            });
-        }
-        const newInstitute = new Institute({
-            institutename,
-            organisationName,
-            department,
-            laboratory
-        });
-        await newInstitute.save();
-        res.status(201).json(newInstitute);
-    } catch (err) {
-        res.status(400).json({ error: err.message });
+router.post("/", async (req, res) => {
+  try {
+    const { name, isActive, isDeleted } = req.body;
+    if (!name) {
+      return res.status(400).json({
+        error: "Institute name is required."
+      });
     }
+    const newInstitute = new Institute({
+      name,
+      isActive,
+      isDeleted
+    });
+    await newInstitute.save();
+    res.status(201).json(newInstitute);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
 });
 
 router.get("/:id", async (req, res) => {
@@ -63,7 +62,7 @@ router.put("/:id", async (req, res) => {
     const institute = await Institute.findByIdAndUpdate(
       req.params.id,
       updates,
-      { new: true, runValidators: true } 
+      { new: true, runValidators: true } // runValidators ensures schema validation
     );
 
     if (!institute) {
@@ -75,6 +74,5 @@ router.put("/:id", async (req, res) => {
     res.status(400).json({ error: err.message });
   }
 });
-
 
 export default router;
