@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { getModuleConnection } from '../config/mongoConnections.js';
 
 
 const chartAnnotationSchema = new mongoose.Schema({
@@ -47,6 +48,10 @@ const analyticsSchema =new mongoose.Schema(
   }
 );
 
-const Analytics = mongoose.model('Analytics', analyticsSchema);
+const Analytics = getModuleConnection('analytics').model(
+  'Analytics',
+  analyticsSchema,
+  'analyticss' // Nested Collection in the Database
+);
 
 export default Analytics;

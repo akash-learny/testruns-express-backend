@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { getModuleConnection } from "../config/mongoConnections.js";
 
 const reportSchema= new mongoose.Schema({
 	reportName: {
@@ -20,6 +21,10 @@ const reportSchema= new mongoose.Schema({
 	},
 });
 
-const reports = mongoose.model("reports",reportSchema);
+const reports = getModuleConnection("reports").model(
+	"reports",
+	reportSchema,
+	"report" // Nested Collection in the Database
+);
 
 export default reports;

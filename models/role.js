@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { getModuleConnection } from '../config/mongoConnections.js';
 
 const roleSchema = new mongoose.Schema(
   {
@@ -54,6 +55,6 @@ const roleSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const Role = mongoose.model('Role', roleSchema);
+const Role = getModuleConnection('role').model('Role', roleSchema);
 
 export default Role;

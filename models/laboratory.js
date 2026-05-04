@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { getModuleConnection } from '../config/mongoConnections.js';
 
 const laboratorySchema = new mongoose.Schema(
   {
@@ -39,6 +40,10 @@ const laboratorySchema = new mongoose.Schema(
   { timestamps: true } 
 );
 
-const Laboratory = mongoose.model('laboratory', laboratorySchema);
+const Laboratory = getModuleConnection('laboratory').model(
+  'laboratory',
+  laboratorySchema,
+  'labs' // Nested Collection in the Database
+);
 
 export default Laboratory;

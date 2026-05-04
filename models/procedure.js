@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { getModuleConnection } from "../config/mongoConnections.js";
 
 const procedureSchema = new mongoose.Schema(
   {
@@ -32,6 +33,6 @@ const procedureSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const Procedure = mongoose.model("Procedure", procedureSchema);
+const Procedure = getModuleConnection("procedure").model("Procedure", procedureSchema);
 
 export default Procedure;

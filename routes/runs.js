@@ -1,7 +1,7 @@
 import express from "express";
 import Runs from "../models/runs.js";
 import Procedure from "../models/procedure.js";
-import User from "../models/user.js";
+import User from "../models/identity.js";
 
 const router = express.Router();
 const formatDate = (date) => date?.toLocaleDateString("en-US");

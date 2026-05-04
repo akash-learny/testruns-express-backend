@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { getModuleConnection } from "../config/mongoConnections.js";
 
 const runsSchema = new mongoose.Schema(
   {
@@ -42,6 +43,6 @@ const runsSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const Runs = mongoose.model("Runs", runsSchema);
+const Runs = getModuleConnection("runs").model("Runs", runsSchema);
 
 export default Runs;

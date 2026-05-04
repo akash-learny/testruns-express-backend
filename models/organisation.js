@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { getModuleConnection } from "../config/mongoConnections.js";
 
 
 const organisationSchema = new mongoose.Schema(
@@ -26,6 +27,6 @@ const organisationSchema = new mongoose.Schema(
 	{ timestamps: true },
 );
 
-const Organisation = mongoose.model("organisation", organisationSchema);
+const Organisation = getModuleConnection("organisation").model("organisation", organisationSchema);
 
 export default Organisation;

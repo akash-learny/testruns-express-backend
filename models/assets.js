@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { getModuleConnection } from "../config/mongoConnections.js";
 
 const assetSchema = new mongoose.Schema(
   {
@@ -52,6 +53,6 @@ const assetSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const Asset = mongoose.model("Asset", assetSchema);
+const Asset = getModuleConnection("assets").model("Asset", assetSchema);
 
 export default Asset;

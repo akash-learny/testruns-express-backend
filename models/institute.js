@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { getModuleConnection } from "../config/mongoConnections.js";
 
 const instituteSchema = new mongoose.Schema(
   {
@@ -18,6 +19,6 @@ const instituteSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const Institute = mongoose.model("Institute", instituteSchema);
+const Institute = getModuleConnection("institute").model("Institute", instituteSchema);
 
 export default Institute;

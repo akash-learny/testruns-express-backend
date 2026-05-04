@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { getModuleConnection } from "../config/mongoConnections.js";
 
 
 const departmentSchema= new mongoose.Schema({
@@ -9,10 +10,10 @@ const departmentSchema= new mongoose.Schema({
     departmentNumber:{
         type: String,
     },
-    user: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Users",
-    },
+    // user: {
+    //     type: mongoose.Schema.Types.ObjectId,
+    //     ref: "Users",
+    // },
     instituteId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Institute",
@@ -37,6 +38,6 @@ const departmentSchema= new mongoose.Schema({
     },
 }, { timestamps: true });
 
-const department= mongoose.model("department", departmentSchema);
+const department= getModuleConnection("department").model("department", departmentSchema);
 
 export default department;

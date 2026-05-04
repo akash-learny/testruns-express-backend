@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { getModuleConnection } from "../config/mongoConnections.js";
 
 const userSchema = new mongoose.Schema(
   {
@@ -55,6 +56,6 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const Users = mongoose.model("Users", userSchema);
+const Users = getModuleConnection("identity").model("Users", userSchema);
 
 export default Users;

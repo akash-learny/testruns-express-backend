@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { getModuleConnection } from "../config/mongoConnections.js";
 
 const scriptSchema=new mongoose.Schema({
 	script: {
@@ -15,6 +16,6 @@ const scriptSchema=new mongoose.Schema({
 	},
 });
 
-const script = mongoose.model("scripts",scriptSchema);
+const script = getModuleConnection("script").model("scripts",scriptSchema);
 
 export default script;
